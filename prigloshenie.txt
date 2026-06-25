@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Приглашение на свадьбу</title>
+
+    <style>
+
+        :root {
+
+            --bg-color: #f3f7f2;
+
+            --sage-green: #7d9d83;
+
+            --dark-green: #3b5241;
+
+            --gold: #d4af37;
+
+            --gold-dark: #aa841c;
+
+        }
+
+
+
+        * {
+
+            box-sizing: border-box;
+
+            margin: 0;
+
+            padding: 0;
+
+        }
+
+
+
+        body {
+
+            background-color: var(--bg-color);
+
+            font-family: 'Georgia', serif;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            height: 100vh;
+
+            overflow: hidden;
+
+            perspective: 1000px;
+
+        }
+
+
+
+        /* Контейнер для всей сцены */
+
+        .wrapper {
+
+            position: relative;
+
+            width: 360px;
+
+            height: 560px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+
+
+        /* Конверт */
+
+        .envelope {
+
+            position: absolute;
+
+            width: 100%;
+
+            height: 420px;
+
+            background-color: var(--sage-green);
+
+            border-radius: 0 0 10px 10px;
+
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+
+            cursor: pointer;
+
+            transition: transform 0.8s ease;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            z-index: 2;
+
+        }
+
+
+
+        /* Растительный узор на конверте (имитация) */
+
+        .envelope::before {
+
+            content: "🌿 🌸 🌿";
+
+            position: absolute;
+
+            bottom: 20px;
+
+            font-size: 24px;
+
+            opacity: 0.4;
+
+        }
+
+
+
+        /* Верхний клапан конверта */
+
+        .flap {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 0;
+
+            height: 0;
+
+            border-left: 180px solid transparent;
+
+            border-right: 180px solid transparent;
+
+            border-top: 150px solid #8ba991;
+
+            transform-origin: top;
+
+            transition: transform 0.6s ease 0.2s, z-index 0.2s ease 0.4s;
+
+            z-index: 4;
+
+        }
+
+
+
+        /* Сургучная печать */
+
+        .stamp {
+
+            position: absolute;
+
+            top: 130px;
+
+            width: 60px;
+
+            height: 60px;
+
+            background: radial-gradient(circle, var(--gold) 60%, var(--gold-dark) 100%);
+
+            border-radius: 50%;
+
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.4);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            color: #5c4308;
+
+            font-weight: bold;
+
+            font-size: 18px;
+
+            z-index: 5;
+
+            transition: transform 0.5s ease, opacity 0.5s ease 0.2s;
+
+            border: 2px dashed rgba(0,0,0,0.05);
+
+        }
+
+
+
+        /* Письмо / Открытка внутри */
+
+        .card {
+
+            position: absolute;
+
+            width: 90%;
+
+            height: 500px;
+
+            background-color: #ffffff;
+
+            border: 2px solid #e2ece4;
+
+            border-radius: 8px;
+
+            padding: 30px 20px;
+
+            text-align: center;
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+
+            transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1) 0.4s;
+
+            z-index: 1;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            color: var(--dark-green);
+
+        }
+
+
+
+        /* Декор внутри карточки */
+
+        .card-decor {
+
+            font-size: 28px;
+
+            color: var(--sage-green);
+
+        }
+
+
+
+        .card h3 {
+
+            font-weight: normal;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            font-size: 12px;
+
+            color: #888;
+
+        }
+
+
+
+        .card h1 {
+
+            font-size: 32px;
+
+            font-family: 'Playfair Display', serif;
+
+            font-style: italic;
+
+            margin: 10px 0;
+
+            color: var(--dark-green);
+
+        }
+
+
+
+        .date {
+
+            font-size: 20px;
+
+            letter-spacing: 1px;
+
+            border-top: 1px solid #e2ece4;
+
+            border-bottom: 1px solid #e2ece4;
+
+            padding: 10px 0;
+
+            margin: 15px 0;
+
+        }
+
+
+
+        .rsvp-btn {
+
+            background-color: var(--sage-green);
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 25px;
+
+            border-radius: 25px;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            transition: background 0.3s;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+        }
+
+
+
+        .rsvp-btn:hover {
+
+            background-color: var(--dark-green);
+
+        }
+
+
+
+        /* --- СОСТОЯНИЕ ОТКРЫТИЯ (АНИМАЦИЯ) --- */
+
+        .wrapper.open .flap {
+
+            transform: rotateX(180deg);
+
+            z-index: 1; /* Опускаем клапан назад */
+
+        }
+
+
+
+        .wrapper.open .stamp {
+
+            transform: translate(-50%, -100px) scale(0);
+
+            opacity: 0;
+
+        }
+
+
+
+        .wrapper.open .card {
+
+            transform: translateY(-100px);
+
+            z-index: 3; /* Поднимаем карточку выше конверта */
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <div class="wrapper" id="invitation">
+
+        <!-- Верхний клапан -->
+
+        <div class="flap"></div>
+
+        
+
+        <!-- Сургучная печать -->
+
+        <div class="stamp" onclick="openEnvelope()">K&L</div>
+
+
+
+        <!-- Конверт -->
+
+        <div class="envelope" onclick="openEnvelope()"></div>
+
+
+
+        <!-- Карточка-приглашение -->
+
+        <div class="card">
+
+            <div class="card-decor">🌿🍃🌿</div>
+
+            <div>
+
+                <h3>Приглашение на свадьбу</h3>
+
+                <h1>Камилла <br>& Леонид</h1>
+
+            </div>
+
+            
+
+            <div class="date">
+
+                24.07.2026
+
+            </div>
+
+            
+
+            <p style="font-size: 14px; line-height: 1.5; color: #666;">
+
+                Разделите с нами этот особенный день! <br>
+
+                Начало праздника в 16:00.
+
+            </p>
+
+            
+
+            <button class="rsvp-btn" onclick="alert('Спасибо! Ваш ответ принят.')">Подтвердить присутствие</button>
+
+            <div class="card-decor" style="transform: rotate(180deg);">🌿🍃🌿</div>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        function openEnvelope() {
+
+            document.getElementById('invitation').classList.add('open');
+
+        }
+
+    </script>
+
+</body>
+
+</html>
